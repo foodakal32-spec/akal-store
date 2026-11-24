@@ -57,7 +57,7 @@ export default function SiteHeader({ plainNav = true }: { plainNav?: boolean } =
           <div className="w-auto flex items-center gap-3 relative shrink-0">
             <LangSwitch />
             <NavCartLink className="flex max-lg:hidden" />
-            <SiteLink className="max-lg:hidden w-[10.6875rem] h-[3.9375rem] flex relative py-5.5 px-10 rounded-[99px] justify-center items-center content-center gap-2 overflow-clip text-primary bg-background cursor-pointer hover:bg-white/90 active:scale-95 transition-all" href={WHATSAPP_URL} target="_blank">
+            <SiteLink className="max-lg:hidden w-[10.6875rem] h-[3.9375rem] flex relative py-5.5 px-10 rounded-[99px] justify-center items-center content-center gap-2 overflow-clip text-primary bg-background cursor-pointer hover:opacity-90 active:scale-95 transition-all" href={WHATSAPP_URL} target="_blank">
               <div className="w-[5.6875rem] h-[1.1875rem] flex relative flex-col justify-start items-center content-center shrink-0 overflow-clip">
                 <div className="w-[5.6875rem] flex relative flex-col justify-start items-center content-center shrink-0">
                   <div className="w-[5.6875rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap">

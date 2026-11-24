@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { PageTransition } from "@/components/animate-ui/components/page-transition";
 import { LangDir, LangProvider } from "./components/i18n";
 import { CartProvider } from "./components/cart-provider";
-import ComingSoon from "./components/coming-soon";
 import SmoothScroll from "./components/smooth-scroll";
 import { SITE_ORIGIN } from "../lib/site";
 
@@ -64,7 +63,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <LangProvider>
         <CartProvider>
           <SmoothScroll />
-          <ComingSoon />
           <PageTransition effect="bands">
             <LangDir>{children}</LangDir>
           </PageTransition>

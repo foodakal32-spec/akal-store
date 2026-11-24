@@ -9,10 +9,11 @@ import { FeatureCard_cids } from "../_cids";
 import { FeatureCard_styles } from "../_styles";
 import { featureCardData as featureCardDataContent } from "../content";
 import { HeroText, HeroTitle } from "../components/hero-rotator";
+import HeroMobile from "./hero-mobile";
 /** Hero section — the page's lead block. */
 export default function HeroSection({ featureCardData = featureCardDataContent } = {}) {
   return (
-    <div className="hero-plain w-full h-200 block relative shrink-0 overflow-clip max-md:h-203 md:max-lg:h-256 2xl:h-270" data-cid="n4">
+    <div className="hero-plain w-full h-auto block relative shrink-0 overflow-clip" data-cid="n4">
       <div data-menu-shell data-open="false" className="h-22 block absolute inset-x-0 z-5 shrink-0 max-lg:h-18 2xl:h-25" data-cid="n16">
         <svg aria-hidden="true" width="0" height="0" className="absolute pointer-events-none">
           <filter id="akal-liquid" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
@@ -25,7 +26,7 @@ export default function HeroSection({ featureCardData = featureCardDataContent }
           <div dir="ltr" className="w-[89.3px] h-9 flex relative justify-between items-center content-center shrink-0 max-md:w-full max-lg:h-18 md:max-lg:w-full" data-cid="n18">
 <div className="hidden max-lg:flex items-center gap-1"><SearchButton /><NavCartLink className="flex" /></div>
             <div className="w-[89.3px] flex relative max-lg:static flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n19">
-<SiteLink className="block cursor-pointer max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:-translate-x-1/2 max-lg:-translate-y-1/2" href="/" aria-label="AKAL"><img src="/assets/logo.png.png" alt="AKAL أكال" width="52" height="52" className="h-13 w-13 rounded-full object-cover shadow-md" /></SiteLink>
+<SiteLink className="block max-md:hidden cursor-pointer max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:-translate-x-1/2 max-lg:-translate-y-1/2" href="/" aria-label="AKAL"><img src="/assets/logo.png.png" alt="AKAL أكال" width="52" height="52" className="h-13 w-13 rounded-full object-cover shadow-md" /></SiteLink>
             </div>
             <div className="flex items-center gap-2">
             <div data-menu-toggle role="button" tabIndex={0} aria-expanded="false" aria-label="Ouvrir le menu" className="hidden max-lg:w-8 max-lg:h-8 max-lg:block max-lg:relative max-lg:shrink-0 max-lg:cursor-pointer" data-cid="n22">
@@ -66,7 +67,8 @@ export default function HeroSection({ featureCardData = featureCardDataContent }
           </div>
         </nav>
       </div>
-      <div className="h-[23.3125rem] flex absolute bottom-0 inset-x-0 z-1 pb-15 px-8 flex-col justify-start items-start content-start shrink-0 gap-7 max-md:h-auto max-lg:pb-10 max-lg:px-5 max-lg:gap-6 md:max-lg:h-[18.5625rem] 2xl:h-63 2xl:px-15 2xl:justify-between 2xl:items-end 2xl:content-end 2xl:[flex-direction:initial] 2xl:gap-[initial] max-md:top-[11.5rem] max-md:bottom-0 max-md:pb-0 max-md:items-center max-md:content-center" data-cid="n49">
+      <HeroMobile />
+      <div className="hidden h-[23.3125rem] absolute bottom-0 inset-x-0 z-1 pb-15 px-8 flex-col justify-start items-start content-start shrink-0 gap-7 max-md:h-auto max-lg:pb-10 max-lg:px-5 max-lg:gap-6 md:max-lg:h-[18.5625rem] 2xl:h-63 2xl:px-15 2xl:justify-between 2xl:items-end 2xl:content-end 2xl:[flex-direction:initial] 2xl:gap-[initial] max-md:top-[11.5rem] max-md:bottom-0 max-md:pb-0 max-md:items-center max-md:content-center" data-cid="n49">
         <div className="w-full flex relative flex-col justify-start items-start content-start shrink-0 gap-9 max-lg:gap-7 2xl:w-2/5 max-md:items-center" data-cid="n50">
           <div className="flex relative flex-col justify-start items-start content-start shrink-0 gap-5 max-md:items-center" data-cid="n51">
             <div className="w-180 max-md:w-full flex relative flex-col justify-start shrink-0 whitespace-pre-wrap [word-break:break-word] [overflow-wrap:break-word] max-md:items-center" data-cid="n52">

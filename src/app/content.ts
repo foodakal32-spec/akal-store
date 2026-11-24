@@ -10,6 +10,7 @@ export type FeatureCardDataItem = {
 };
 export const featureCardData: FeatureCardDataItem[] = [
     { href: "/produits", title: "Produits", titleAr: "المنتجات", href2: "/produits", description: "Produits", descriptionAr: "المنتجات" },
+    { href: "/packs", title: "Packs", titleAr: "العروض", href2: "/packs", description: "Packs", descriptionAr: "العروض" },
     { href: "/histoire", title: "Histoire", titleAr: "قصتنا", href2: "/histoire", description: "Histoire", descriptionAr: "قصتنا" },
     { href: "/valeurs", title: "Valeurs", titleAr: "قيمنا", href2: "/valeurs", description: "Valeurs", descriptionAr: "قيمنا" },
     { href: "/contact", title: "Contact", titleAr: "اتصل بنا", href2: "/contact", description: "Contact", descriptionAr: "اتصل بنا" }

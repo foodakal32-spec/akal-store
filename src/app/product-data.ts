@@ -51,7 +51,7 @@ export const productDetails: ProductDetail[] = [
     short: "Le miel de dattes naturel",
     description:
       "Sirop de dattes traditionnel, cuit lentement à partir de dattes sélectionnées, sans sucre ajouté. Texture épaisse et goût de caramel naturel.",
-    images: ["/assets/akal/photos/date-syrup.webp"],
+    images: ["/assets/akal/placeholder.svg"],
     sizes: [{ label: "250 ml", price: 40 }, { label: "500 ml", price: 75 }],
     ingredients: "Dattes, eau.",
     usage: "Avec pain et beurre, sur baghrir et msemen, ou pour sucrer boissons et desserts.",
@@ -86,7 +86,7 @@ export const productDetails: ProductDetail[] = [
     short: "Eau de rose naturelle distillée",
     description:
       "Eau de rose naturelle, distillée de façon traditionnelle à partir de roses beldi. Pour la peau, la cuisine et les pâtisseries.",
-    images: ["/assets/akal/rose-water-1.svg", "/assets/akal/rose-water-2.svg"],
+    images: ["/assets/akal/photos/rose-water.webp"],
     sizes: [{ label: "250 ml", price: 35 }, { label: "500 ml", price: 60 }],
     ingredients: "Roses beldi distillées, eau.",
     usage: "En tonique pour le visage matin et soir, ou quelques gouttes dans desserts et boissons.",
@@ -123,7 +123,7 @@ export const productDetails: ProductDetail[] = [
     nameAr: "الشريحة بالمكسرات",
     short: "Un boost naturel pour toute la journée",
     description: "Mélange naturel fait maison, préparé à partir d'ingrédients sélectionnés, pour un apport d'énergie sain au quotidien.",
-    images: ["/assets/akal/photos/energy-jar.webp"],
+    images: ["/assets/akal/placeholder.svg"],
     sizes: [{ label: "250 g", price: 65 }, { label: "500 g", price: 120 }],
   },
   {
@@ -145,7 +145,7 @@ export const productDetails: ProductDetail[] = [
     nameAr: "التين المجفف",
     short: "Figues marocaines séchées au soleil",
     description: "Figues marocaines séchées naturellement au soleil, sans sucre ajouté ni conservateurs.",
-    images: ["/assets/akal/photos/dried-fig.webp"],
+    images: ["/assets/akal/placeholder.svg"],
     sizes: [{ label: "250 g", price: 40 }, { label: "500 g", price: 75 }],
   },
   {
@@ -156,7 +156,7 @@ export const productDetails: ProductDetail[] = [
     nameAr: "اللوز",
     short: "Amandes marocaines naturelles",
     description: "Amandes marocaines sélectionnées, naturelles et croquantes, idéales en collation ou en pâtisserie.",
-    images: ["/assets/akal/photos/almonds.webp"],
+    images: ["/assets/akal/placeholder.svg"],
     sizes: [{ label: "250 g", price: 60 }, { label: "500 g", price: 110 }, { label: "1 kg", price: 210 }],
   },
 ];

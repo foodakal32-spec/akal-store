@@ -14,9 +14,15 @@ const LANGS: { code: Lang; label: string; Flag: typeof FlagFR; font: string }[] 
  * Language switch: white pill with the current language's flag and name, opening a small menu.
  * "lg" matches the hero nav pill, "sm" the secondary header; shortOnMobile hides the name on phones.
  * The menu is rendered in a portal so the navigation's overflow clipping can't cut it.
+ * It changes the shop's language, unless value/onChange point it at another one (the dashboard's).
+ * "light" is the dark-on-beige look the shop's pale pages give it, for places outside those pages.
  */
-export default function LangSwitch({ className = "", size = "lg", shortOnMobile = false }: { className?: string; size?: "lg" | "sm"; shortOnMobile?: boolean }) {
-  const { lang, setLang } = useLang();
+type Props = { className?: string; size?: "lg" | "sm"; shortOnMobile?: boolean; light?: boolean; value?: Lang; onChange?: (l: Lang) => void };
+
+export default function LangSwitch({ className = "", size = "lg", shortOnMobile = false, light = false, value, onChange }: Props) {
+  const site = useLang();
+  const lang = value ?? site.lang;
+  const setLang = onChange ?? site.setLang;
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number; up: boolean } | null>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -89,7 +95,7 @@ export default function LangSwitch({ className = "", size = "lg", shortOnMobile 
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={lang === "ar" ? `اللغة: ${current.label}` : `Langue : ${current.label}`}
-        className={`${dims} flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 text-white border border-white/20 backdrop-blur-md shadow-sm cursor-pointer shrink-0 transition-all ${current.font} ${className}`}
+        className={`${dims} flex items-center justify-center rounded-full border border-solid ${light ? "bg-[#344E2F]/[0.06] hover:bg-[#344E2F]/10 active:bg-[#344E2F]/15 text-[#2B2B2B] border-[#2B2B2B]/15" : "bg-white/15 hover:bg-white/25 active:bg-white/30 text-white border-white/20"} backdrop-blur-md shadow-sm cursor-pointer shrink-0 transition-all ${current.font} ${className}`}
       >
         <current.Flag className="w-5 h-3.5 shrink-0 rounded-[2px] shadow-sm" />
         <span className={shortOnMobile ? "max-md:hidden" : ""}>{current.label}</span>

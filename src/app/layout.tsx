@@ -5,6 +5,7 @@ import { PageTransition } from "@/components/animate-ui/components/page-transiti
 import { LangDir, LangProvider } from "./components/i18n";
 import { CartProvider } from "./components/cart-provider";
 import SmoothScroll from "./components/smooth-scroll";
+import WhatsAppFloat from "./components/whatsapp-float";
 import { SITE_ORIGIN } from "../lib/site";
 
 export const metadata = {
@@ -66,6 +67,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <PageTransition effect="bands">
             <LangDir>{children}</LangDir>
           </PageTransition>
+          {/* outside the page transition so it stays put while pages change */}
+          <WhatsAppFloat />
         </CartProvider>
         </LangProvider>
       </body>

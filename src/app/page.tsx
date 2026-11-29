@@ -1,6 +1,7 @@
 import DittoMotion from "./ditto/DittoMotion";
 import HeroSection from "./sections/hero-section";
 import ProductGridSection from "./sections/product-grid-section";
+import KitchenSection from "./sections/kitchen-section";
 import MachiSection from "./sections/machi-section";
 import ReviewsSection from "./components/stagger-testimonials";
 import RealOrganicBeansSection from "./sections/real-organic-beans-section";
@@ -14,6 +15,7 @@ export default function Page() {
           <div className="contents min-w-0" data-cid="n3">
             <HeroSection />
           </div>
+          <KitchenSection />
           <ProductGridSection />
           <MachiSection />
           <ReviewsSection />

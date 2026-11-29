@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SiteLink from "./site-link";
 import { useLang, useT } from "./i18n";
-import { productDetails } from "../product-data";
+import { productHref, useProducts } from "../../lib/store-products";
 
 const font = "[font-family:Inter,_'Inter_Placeholder',_sans-serif]";
 
@@ -27,6 +27,7 @@ export default function SearchButton({ className = "" }: { className?: string })
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [closing, setClosing] = useState(false);
+  const { products } = useProducts();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -48,8 +49,8 @@ export default function SearchButton({ className = "" }: { className?: string })
   const results = useMemo(() => {
     if (!query) return [];
     const starts = (v?: string) => !!v && v.toLowerCase().split(/[\s\-'’]+/).some((w) => w.startsWith(query));
-    return productDetails.filter((p) => starts(p.name) || starts(p.nameAr) || starts(p.ar?.name));
-  }, [query]);
+    return products.filter((p) => starts(p.name) || starts(p.nameAr) || starts(p.ar?.name));
+  }, [query, products]);
 
   // Play the exit animation first, then unmount.
   function close() {
@@ -120,7 +121,7 @@ export default function SearchButton({ className = "" }: { className?: string })
                 {results.length === 0 && <li className={`py-10 text-center text-white/70 ${font}`}>{t("Aucun produit trouvé", "لا توجد منتجات مطابقة")}</li>}
                 {results.map((p) => (
                   <li key={p.slug}>
-                    <SiteLink href={`/produits/${p.slug}`} onClick={close} className="flex items-center gap-4 rounded-2xl p-2.5 hover:bg-white/15 active:bg-white/20 transition-colors">
+                    <SiteLink href={productHref(p.slug)} onClick={close} className="flex items-center gap-4 rounded-2xl p-2.5 hover:bg-white/15 active:bg-white/20 transition-colors">
                       {p.images[0] && <img src={p.images[0]} alt="" className="w-12 h-12 rounded-xl object-cover bg-white/20" />}
                       <span className={`flex flex-col text-white ${font}`}>
                         <span className="text-base font-semibold">{t(p.name, p.nameAr ?? p.name)}</span>

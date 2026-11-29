@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useProducts } from "../../lib/store-products";
 
 export type CartItem = {
   slug: string;
@@ -9,6 +10,8 @@ export type CartItem = {
   price: number; // MAD, unit price
   qty: number;
   image: string;
+  /** Set when the product or size is sold out or was removed since it was added. */
+  unavailable?: boolean;
 };
 
 type CartContextValue = {
@@ -16,6 +19,10 @@ type CartContextValue = {
   count: number;
   total: number;
   ready: boolean;
+  /** true once the current prices and stock are known. */
+  pricesReady: boolean;
+  /** true when an item can no longer be ordered. */
+  blocked: boolean;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
@@ -35,6 +42,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const { products, ready: pricesReady } = useProducts();
+
+  // The saved cart keeps the price from the day an item was added; what is shown and ordered follows the shop.
+  const liveItems = useMemo(
+    () =>
+      items.map(({ unavailable: _, ...item }): CartItem => {
+        const product = products.find((p) => p.slug === item.slug);
+        const size = product?.sizes.find((s) => s.label === item.size);
+        const gone = pricesReady && (!size || product?.inStock === false);
+        return { ...item, price: size?.price ?? item.price, ...(gone ? { unavailable: true } : null) };
+      }),
+    [items, products, pricesReady],
+  );
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
@@ -102,20 +122,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CartContextValue>(
     () => ({
-      items,
+      items: liveItems,
       ready,
+      pricesReady,
+      blocked: liveItems.some((i) => i.unavailable),
       isOpen,
       openCart,
       closeCart,
       toggleCart,
       count: items.reduce((n, i) => n + i.qty, 0),
-      total: items.reduce((n, i) => n + i.qty * i.price, 0),
+      total: liveItems.reduce((n, i) => n + i.qty * i.price, 0),
       add,
       setQty,
       remove,
       clear,
     }),
-    [items, ready, isOpen, openCart, closeCart, toggleCart, add, setQty, remove, clear],
+    [items, liveItems, pricesReady, ready, isOpen, openCart, closeCart, toggleCart, add, setQty, remove, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

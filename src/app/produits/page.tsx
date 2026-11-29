@@ -1,9 +1,8 @@
 import { T } from "../components/i18n";
 import SiteLink from "../components/site-link";
 import SiteHeader from "../components/site-header";
-import ProductTile from "../components/product-tile";
+import ProductList from "../components/product-list";
 import LogoCloudSection from "../sections/logo-cloud-section";
-import { productDetails } from "../product-data";
 
 export const metadata = {
   title: "Tous les produits — AKAL أكال",
@@ -35,9 +34,7 @@ export default function ProduitsPage() {
         </div>
 
         <div id="products" className="w-full max-w-337.5 mx-auto px-10 grid grid-cols-4 gap-6 max-lg:px-5 max-lg:grid-cols-3 max-md:grid-cols-2 max-md:gap-3">
-          {productDetails.map((p) => (
-            <ProductTile key={p.slug} product={p} />
-          ))}
+          <ProductList />
         </div>
       </section>
 

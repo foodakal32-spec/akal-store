@@ -3,6 +3,7 @@
 import { useState } from "react";
 import TrustBadges from "./trust-badges";
 import SiteLink from "./site-link";
+import OldPrice from "./old-price";
 import { useCart } from "./cart-provider";
 import { useLang, useT } from "./i18n";
 import { formatPrice, localize, sizeLabel, WHATSAPP_URL, type ProductDetail } from "../product-data";
@@ -73,7 +74,10 @@ export default function ProductInfo({ product }: { product: ProductDetail }) {
       <p className={`text-xl leading-8 text-[#1E504D] ${font}`}>{p.short}</p>
 
       {size && (
-        <p className={`text-[2.5rem] font-bold leading-none text-[#1E4A2E] max-lg:text-[1.875rem] ${font}`} aria-live="polite">{formatPrice(size.price, lang)}</p>
+        <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${font}`} aria-live="polite">
+          <p className="text-[2.5rem] font-bold leading-none text-[#1E4A2E] max-lg:text-[1.875rem]">{formatPrice(size.price, lang)}</p>
+          <OldPrice size={size} lang={lang} />
+        </div>
       )}
 
       <p className={`text-base leading-[1.625rem] text-muted-foreground ${font}`}>{p.description}</p>

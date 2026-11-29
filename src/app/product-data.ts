@@ -16,11 +16,17 @@ export type ProductDetail = {
   short: string;
   description: string;
   images: string[];
-  sizes: { label: string; price: number }[]; // price in MAD (dirhams)
+  /**
+   * Prices in MAD (dirhams). `oldPrice` is optional: when it is higher than `price`, the product page shows it
+   * crossed out with the saving. Only set it to a price the product was really sold at.
+   */
+  sizes: { label: string; price: number; oldPrice?: number }[];
   ingredients?: string;
   usage?: string;
   benefits?: string;
   shelfLife?: string;
+  /** false = sold out (set from the dashboard). */
+  inStock?: boolean;
 };
 
 export const productDetails: ProductDetail[] = [
@@ -160,6 +166,15 @@ export const productDetails: ProductDetail[] = [
     sizes: [{ label: "250 g", price: 60 }, { label: "500 g", price: 110 }, { label: "1 kg", price: 210 }],
   },
 ];
+
+// DEMO ONLY (delete this block to remove it): gives every size an invented "old price" so the crossed-out
+// price can be previewed on the local dev server. The production build skips it, so visitors never see
+// a discount that did not happen.
+export function addDemoOldPrices(sizes: ProductDetail["sizes"]) {
+  if (process.env.NODE_ENV !== "development") return;
+  for (const size of sizes) size.oldPrice ??= Math.ceil((size.price * 1.3) / 5) * 5;
+}
+addDemoOldPrices(productDetails.flatMap((p) => p.sizes));
 
 export const formatPrice = (n: number, lang: "fr" | "ar" = "fr") => (lang === "ar" ? `${n} درهم` : `${n} DH`);
 

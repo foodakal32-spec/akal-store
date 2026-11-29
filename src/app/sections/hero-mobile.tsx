@@ -9,23 +9,23 @@ const sans = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], display: 
 
 /**
  * Home hero. Phone: centered stack (logo seal on top). md and up: two columns,
- * text on the start side, the logo seal with gold rings on the end side.
+ * text on the start side, the logo seal on the end side.
  */
 export default function HeroMobile() {
   return (
     <div
-      className={`hero-mobile relative mx-auto grid w-full max-w-337.5 items-center px-6 pt-24 pb-10 text-center md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:px-12 md:pt-28 md:pb-20 md:text-start lg:px-20 ${sans.className}`}
+      className={`hero-mobile relative mx-auto grid w-full max-w-337.5 items-center px-6 pt-4 pb-14 text-center md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:px-12 md:pt-8 md:pb-20 md:text-start lg:px-20 lg:pt-4 lg:pb-14 ${sans.className}`}
     >
-      {/* Logo seal: dotted gold ring (+ thin solid ring on PC) */}
+      {/* Logo seal */}
       <div className="hero-mobile__in mx-auto md:order-2">
-        <div className="rounded-full border-2 border-dotted border-[#C6A664]/80 p-3 md:p-5">
-          <div className="rounded-full md:border md:border-[#C6A664]/70 md:p-6">
+        <div className="rounded-full p-3">
+          <div>
             <img
               src="/assets/logo.png.png"
               alt="AKAL أكال"
-              width="192"
-              height="192"
-              className="h-48 w-48 rounded-full object-cover shadow-[0_0_0_5px_#fff,0_14px_30px_rgba(43,43,43,0.18)] md:h-[17rem] md:w-[17rem] md:shadow-[0_0_0_7px_#fff,0_24px_50px_rgba(43,43,43,0.2)] lg:h-[22rem] lg:w-[22rem]"
+              width="224"
+              height="224"
+              className="h-56 w-56 object-contain [filter:drop-shadow(0_12px_16px_rgba(43,43,43,0.22))] md:h-[17rem] md:w-[17rem] md:[filter:drop-shadow(0_20px_28px_rgba(43,43,43,0.22))] lg:h-[19rem] lg:w-[19rem] xl:h-[21.5rem] xl:w-[21.5rem]"
             />
           </div>
         </div>
@@ -37,41 +37,41 @@ export default function HeroMobile() {
           <T fr="Artisanal · 100 % bio · Maroc" ar="حِرفي · طبيعي 100% · مغربي" />
         </p>
 
-        <h1 className="hero-mobile__in mt-4 !text-[#344E2F] [&_*]:!text-[#344E2F] md:mt-6 [animation-delay:160ms]">
-          <span className={`block text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.5px] md:text-[4.25rem] lg:text-[5.75rem] lg:leading-[1] ${serif.className} rtl:hidden`}>
+        <h1 className="hero-mobile__in mt-4 !text-[#344E2F] [&_*]:!text-[#344E2F] md:mt-6 lg:mt-4 [animation-delay:160ms]">
+          <span className={`block text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.5px] md:text-[4.25rem] lg:text-[4.5rem] lg:leading-[1.02] ${serif.className} rtl:hidden`}>
             Le goût d&apos;antan,
             <em className="block font-medium italic">la confiance d&apos;aujourd&apos;hui.</em>
           </span>
-          <span className={`hidden text-[2.4rem] font-bold leading-[1.35] md:text-[3.5rem] lg:text-[4.5rem] rtl:block ${arabic.className}`}>
+          <span className={`hidden text-[2.4rem] font-bold leading-[1.35] md:text-[3.5rem] lg:text-[3.5rem] rtl:block ${arabic.className}`}>
             طعم زمان،
             <span className="block font-normal">بثقة اليوم.</span>
           </span>
         </h1>
 
-        <p className="hero-mobile__in mt-5 max-w-[23rem] text-base leading-7 text-[#2B2B2B]/85 md:mt-7 md:max-w-[34rem] md:text-xl md:leading-9 [animation-delay:240ms]">
+        <p className="hero-mobile__in mt-5 max-w-[23rem] text-base leading-7 text-[#2B2B2B]/85 md:mt-7 md:max-w-[34rem] md:text-xl md:leading-9 lg:mt-4 lg:text-lg lg:leading-8 [animation-delay:240ms]">
           <T
             fr="Les recettes de nos grands-mères, préparées à la main avec des ingrédients marocains purs."
             ar="وصفات جداتنا، نحضّرها يدوياً بمكونات مغربية نقية."
           />
         </p>
 
-        <div className="hero-mobile__in mt-7 flex w-full max-w-[22rem] flex-col gap-3 md:mt-9 md:w-auto md:max-w-none md:flex-row md:gap-5 [animation-delay:320ms]">
+        <div className="hero-mobile__in mt-7 flex w-full max-w-[22rem] flex-col gap-3 md:mt-9 md:w-auto md:max-w-none md:flex-row md:gap-5 lg:mt-6 lg:gap-4 [animation-delay:320ms]">
           <SiteLink
             href="/produits"
-            className="flex h-16 w-full items-center justify-center rounded-full bg-[#C98A5B] px-10 text-lg font-semibold text-[#2B2B2B] shadow-[0_8px_20px_rgba(201,138,91,0.35)] transition-all hover:bg-[#bd7d4e] active:scale-[0.98] md:w-auto"
+            className="flex h-16 w-full items-center justify-center rounded-full bg-[#C98A5B] px-10 text-lg font-semibold text-[#2B2B2B] shadow-[0_8px_20px_rgba(201,138,91,0.35)] transition-all hover:bg-[#bd7d4e] active:scale-[0.98] md:w-auto lg:h-14 lg:px-8 lg:text-base"
           >
             <T fr="Découvrir nos produits" ar="اكتشف منتجاتنا" />
           </SiteLink>
           <SiteLink
             href={WHATSAPP_URL}
             target="_blank"
-            className="hidden h-16 items-center justify-center rounded-full border-2 border-[#344E2F] px-10 text-lg font-semibold text-[#344E2F] transition-colors hover:bg-[#344E2F]/8 md:flex"
+            className="hidden h-16 items-center justify-center rounded-full border-2 border-[#344E2F] px-10 text-lg font-semibold text-[#344E2F] transition-colors hover:bg-[#344E2F]/8 md:flex lg:h-14 lg:px-8 lg:text-base"
           >
             <T fr="Commander sur WhatsApp" ar="اطلب عبر واتساب" />
           </SiteLink>
         </div>
 
-        <ul className="hero-mobile__in mt-5 flex w-full max-w-[22rem] items-center justify-between gap-1 whitespace-nowrap text-[0.78rem] font-medium text-[#2B2B2B] md:mt-10 md:w-auto md:max-w-none md:justify-start md:gap-8 md:text-base [animation-delay:400ms]">
+        <ul className="hero-mobile__in mt-5 flex w-full max-w-[22rem] items-center justify-between gap-1 whitespace-nowrap text-[0.78rem] font-medium text-[#2B2B2B] md:mt-10 md:w-auto md:max-w-none md:justify-start md:gap-8 md:text-base lg:mt-6 lg:text-sm [animation-delay:400ms]">
           {[
             <T key="a" fr="Sans conservateurs" ar="بدون مواد حافظة" />,
             <T key="b" fr="100 % fait main" ar="صنع يدوي 100%" />,

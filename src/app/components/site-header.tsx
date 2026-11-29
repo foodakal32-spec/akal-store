@@ -2,8 +2,7 @@
 
 import SearchButton from "./search-button";
 import SiteLink from "./site-link";
-import { WHATSAPP_URL } from "../product-data";
-import { T } from "./i18n";
+import AnnouncementBar from "./announcement-bar";
 import LangSwitch from "./lang-switch";
 import NavCartLink from "./nav-cart-link";
 import MobileMenuController from "./mobile-menu-controller";
@@ -12,15 +11,14 @@ import { FeatureCard_cids } from "../_cids";
 import { FeatureCard_styles } from "../_styles";
 import { featureCardData } from "../content";
 
-const font = "[font-family:Inter,_'Inter_Placeholder',_sans-serif]";
-
 /**
  * Global Site Header used across all secondary pages:
- * Matches the home page navigation with liquid glass, full menu links, cart, lang switch, and WhatsApp button.
+ * Matches the home page navigation with liquid glass, full menu links, cart and lang switch.
  */
 export default function SiteHeader({ plainNav = true }: { plainNav?: boolean } = {}) {
   return (
     <header className="w-full relative z-20">
+      <AnnouncementBar />
       <div data-menu-shell data-nav-plain={plainNav ? "true" : undefined} data-open="false" className="h-22 block relative inset-x-0 z-5 shrink-0 max-lg:h-18 2xl:h-25">
         <svg aria-hidden="true" width="0" height="0" className="absolute pointer-events-none">
           <filter id="akal-liquid-header" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
@@ -33,7 +31,7 @@ export default function SiteHeader({ plainNav = true }: { plainNav?: boolean } =
           <div dir="ltr" className="w-[89.3px] h-9 flex relative justify-between items-center content-center shrink-0 max-md:w-full max-lg:h-18 md:max-lg:w-full">
 <div className="hidden max-lg:flex items-center gap-1"><SearchButton /><NavCartLink className="flex" /></div>
             <div className="w-[89.3px] flex relative max-lg:static flex-col justify-start shrink-0 whitespace-pre text-nowrap">
-<SiteLink className="block cursor-pointer max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:-translate-x-1/2 max-lg:-translate-y-1/2" href="/" aria-label="AKAL"><img src="/assets/logo.png.png" alt="AKAL أكال" width="52" height="52" className="h-13 w-13 rounded-full object-cover shadow-md" /></SiteLink>
+<SiteLink className="block cursor-pointer max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:-translate-x-1/2 max-lg:-translate-y-1/2 lg:translate-x-6" href="/" aria-label="AKAL"><img src="/assets/logo.png.png" alt="AKAL أكال" width="52" height="52" className="h-13 w-13 rounded-full object-cover shadow-md" /></SiteLink>
             </div>
             <div className="flex items-center gap-2">
               <div data-menu-toggle role="button" tabIndex={0} aria-expanded="false" aria-label="Ouvrir le menu" className="hidden max-lg:w-8 max-lg:h-8 max-lg:block max-lg:relative max-lg:shrink-0 max-lg:cursor-pointer">
@@ -57,17 +55,6 @@ export default function SiteHeader({ plainNav = true }: { plainNav?: boolean } =
           <div className="w-auto flex items-center gap-3 relative shrink-0">
             <LangSwitch />
             <NavCartLink className="flex max-lg:hidden" />
-            <SiteLink className="max-lg:hidden w-[10.6875rem] h-[3.9375rem] flex relative py-5.5 px-10 rounded-[99px] justify-center items-center content-center gap-2 overflow-clip text-primary bg-background cursor-pointer hover:opacity-90 active:scale-95 transition-all" href={WHATSAPP_URL} target="_blank">
-              <div className="w-[5.6875rem] h-[1.1875rem] flex relative flex-col justify-start items-center content-center shrink-0 overflow-clip">
-                <div className="w-[5.6875rem] flex relative flex-col justify-start items-center content-center shrink-0">
-                  <div className="w-[5.6875rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap">
-                    <p className={`block text-color-001 ${font} text-base font-semibold leading-[1.1875rem] text-center`} dir="auto">
-                      <T fr="WhatsApp" ar="واتساب" />
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </SiteLink>
           </div>
         </nav>
       </div>

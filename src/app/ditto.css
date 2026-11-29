@@ -106,16 +106,17 @@ html [data-menu-shell][data-menu-shell][data-menu-shell][data-open="true"] nav b
 [data-menu-shell][data-open="true"]::after { opacity: 0; }
 
 /* Hairline separating the hero from the products section */
-.hero-plain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(43,43,43,.24);pointer-events:none;z-index:2}
 
-/* Phone hero: soft staggered entrance + gold bottom rule */
+/* Separator under the hero: the same hairline as the one under the navbar (above the slides) */
+.hero-plain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(43,43,43,.14);pointer-events:none;z-index:3}
+
+/* Phone hero: soft staggered entrance */
 @keyframes hero-mobile-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .hero-mobile__in { animation: hero-mobile-in .7s cubic-bezier(.215,.61,.355,1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-mobile__in { animation: none; } }
-.hero-plain::after { height: 2px !important; background: #C6A664 !important; }
 
 /* PC navbar: compact height, centered container, links truly centered */
-@media (min-width: 1024px) {
+@media (min-width: 1025px) {
   [data-menu-shell] { height: 4.5rem !important; }
   [data-menu-shell]::after { bottom: 0 !important; }
   [data-menu-shell] > nav {
@@ -130,3 +131,17 @@ html [data-menu-shell][data-menu-shell][data-menu-shell][data-open="true"] nav b
   [data-menu-shell] nav a[href*="wa.me"]::after { display: none !important; }
   [data-menu-shell] nav a[href*="wa.me"] > div, [data-menu-shell] nav a[href*="wa.me"] > div * { width: auto !important; }
 }
+
+/* Free-shipping announcement bar above the navbar (same terracotta as the hero CTA) */
+.announce { position: relative; z-index: 1; width: 100%; height: 2.25rem; overflow: hidden; background: #C98A5B; }
+.announce__track { display: flex; width: max-content; height: 100%; animation: announce-scroll 48s linear infinite; }
+.announce__half { display: flex; align-items: center; flex-shrink: 0; }
+.announce__item { display: flex; align-items: center; white-space: nowrap; font-size: .85rem; font-weight: 600; line-height: 1; color: #2B2B2B; }
+.announce__dot { margin-inline: 1.25rem; font-size: .65rem; opacity: .75; }
+@keyframes announce-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .announce__track { animation: none; } }
+/* Home: the navbar floats over the hero, so the bar is pinned to the top and the navbar starts below it */
+.announce--hero { position: absolute; left: 0; top: 0; z-index: 4; }
+.hero-plain > [data-menu-shell] { top: 2.25rem; }
+/* bar switched off in the dashboard: the navbar moves back up */
+.hero-plain:not(:has(> .announce--hero)) > [data-menu-shell] { top: 0; }

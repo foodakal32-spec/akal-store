@@ -3,22 +3,20 @@
 import SiteLink from "./site-link";
 import OfferButton from "./offer-button";
 import { useCart } from "./cart-provider";
-import { formatPrice, localize, productDetails, shippingFor, sizeLabel } from "../product-data";
-import { useLang, useT, type Lang } from "./i18n";
+import { formatPrice, sizeLabel } from "../product-data";
+import { itemName } from "./orders";
+import { productHref } from "../../lib/store-products";
+import { shippingCost, useStoreSettings } from "../../lib/store-settings";
+import { useLang, useT } from "./i18n";
 
 const font = "[font-family:Inter,_'Inter_Placeholder',_sans-serif]";
 
-function nameOf(slug: string, fallback: string, lang: Lang) {
-  const p = productDetails.find((d) => d.slug === slug);
-  return p ? localize(p, lang).name : fallback;
-}
-
-
 /** Cart page content: items, quantities, total and the WhatsApp order. */
 export default function CartView() {
-  const { items, total, count, ready, setQty, remove } = useCart();
+  const { items, total, count, ready, blocked, setQty, remove } = useCart();
   const { lang } = useLang();
   const t = useT();
+  const shipping = shippingCost(total, useStoreSettings());
 
   if (!ready) {
     return <p className={`py-20 text-center text-lg text-white/70 ${font}`}>{t("Chargement du panier…", "جارٍ تحميل السلة…")}</p>;
@@ -63,16 +61,19 @@ export default function CartView() {
             {/* Main info row: Image + Name/Price + Mobile Delete Button */}
             <div className="flex items-center justify-between gap-3 flex-1 min-w-0">
               <div className="flex items-center gap-4 flex-1 min-w-0">
-                <SiteLink href={`/produits/${i.slug}`} className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl overflow-hidden bg-surface">
-                  <img src={i.image} alt={nameOf(i.slug, i.name, lang)} className="w-full h-full object-cover" />
+                <SiteLink href={productHref(i.slug)} className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl overflow-hidden bg-surface">
+                  <img src={i.image} alt={itemName(i.slug, i.name, lang)} className="w-full h-full object-cover" />
                 </SiteLink>
                 <div className="flex-1 min-w-0 flex flex-col gap-1">
-                  <SiteLink href={`/produits/${i.slug}`} className={`text-lg font-semibold text-color-001 truncate ${font}`}>
-                    {nameOf(i.slug, i.name, lang)}
+                  <SiteLink href={productHref(i.slug)} className={`text-lg font-semibold text-color-001 truncate ${font}`}>
+                    {itemName(i.slug, i.name, lang)}
                   </SiteLink>
                   <p className={`text-base text-muted-foreground ${font}`}>
                     {sizeLabel(i.size, lang)} · {formatPrice(i.price, lang)}
                   </p>
+                  {i.unavailable && (
+                    <p className={`text-sm font-semibold text-[#B3261E] ${font}`}>{t("Épuisé : retirez-le pour commander", "نفد من المخزون: احذفه لإتمام الطلب")}</p>
+                  )}
                 </div>
               </div>
 
@@ -96,7 +97,7 @@ export default function CartView() {
 
             {/* Stepper + Total Price + Desktop Delete Button */}
             <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto pt-2 sm:pt-0 border-t border-black/[0.04] sm:border-0">
-              <div className="h-11 sm:h-12 flex items-center gap-1 rounded-full border border-black/10 px-1.5" role="group" aria-label={`${t("Quantité", "الكمية")} ${nameOf(i.slug, i.name, lang)}`}>
+              <div className="h-11 sm:h-12 flex items-center gap-1 rounded-full border border-black/10 px-1.5" role="group" aria-label={`${t("Quantité", "الكمية")} ${itemName(i.slug, i.name, lang)}`}>
                 <button type="button" onClick={() => setQty(i.slug, i.size, i.qty - 1)} aria-label={t("Diminuer la quantité", "إنقاص الكمية")} className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full text-xl text-color-001 hover:bg-black/5 active:scale-90 transition-all">−</button>
                 <span className={`w-8 text-center text-base font-semibold text-color-001 ${font}`}>{i.qty}</span>
                 <button type="button" onClick={() => setQty(i.slug, i.size, i.qty + 1)} aria-label={t("Augmenter la quantité", "زيادة الكمية")} className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full text-xl text-color-001 hover:bg-black/5 active:scale-90 transition-all">+</button>
@@ -131,14 +132,20 @@ export default function CartView() {
         <h2 className={`text-2xl font-bold text-color-001 ${font}`}>{t("Récapitulatif", "ملخص الطلب")}</h2>
         <dl className={`flex flex-col gap-3 text-base ${font}`}>
           <div className="flex justify-between"><dt className="text-muted-foreground">{t("Articles", "المنتجات")}</dt><dd className="font-semibold text-color-001">{count}</dd></div>
-          <div className="flex justify-between"><dt className="text-muted-foreground">{t("Livraison", "التوصيل")}</dt><dd className="font-semibold text-color-001">{shippingFor(total) === 0 ? t("Offerte", "مجاني") : formatPrice(shippingFor(total), lang)}</dd></div>
-          <div className="flex justify-between border-t border-black/10 pt-4 text-xl"><dt className="font-semibold text-color-001">{t("Total", "المجموع")}</dt><dd className="font-bold text-[#1E4A2E]">{formatPrice(total + shippingFor(total), lang)}</dd></div>
+          <div className="flex justify-between"><dt className="text-muted-foreground">{t("Livraison", "التوصيل")}</dt><dd className="font-semibold text-color-001">{shipping === 0 ? t("Offerte", "مجاني") : formatPrice(shipping, lang)}</dd></div>
+          <div className="flex justify-between border-t border-black/10 pt-4 text-xl"><dt className="font-semibold text-color-001">{t("Total", "المجموع")}</dt><dd className="font-bold text-[#1E4A2E]">{formatPrice(total + shipping, lang)}</dd></div>
         </dl>
-        <OfferButton
-          variant="block"
-          href="/commande"
-          label={t("Passer la commande", "إتمام الطلب")}
-        />
+        {blocked ? (
+          <p role="alert" className={`rounded-2xl bg-[#FDE8E4] p-4 text-sm font-semibold text-[#B3261E] ${font}`}>
+            {t("Un article n'est plus disponible. Retirez-le pour continuer.", "أحد المنتجات لم يعد متوفراً. احذفه للمتابعة.")}
+          </p>
+        ) : (
+          <OfferButton
+            variant="block"
+            href="/commande"
+            label={t("Passer la commande", "إتمام الطلب")}
+          />
+        )}
 
         {/* Reassurance & Trust badges */}
         <div className="w-full rounded-2xl bg-[#F6F4EF] p-4 flex flex-col gap-3.5 border border-black/[0.04]">

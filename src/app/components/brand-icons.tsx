@@ -1,23 +1,26 @@
-export function WhatsAppIcon({ className = "w-8 h-8" }: { className?: string }) {
+/** `bodyColor` paints the bubble flat instead of the gradient: on a circle of the same colour only the white mark shows. */
+export function WhatsAppIcon({ className = "w-8 h-8", bodyColor }: { className?: string; bodyColor?: string }) {
   return (
     <svg
       viewBox="0 0 175.216 175.552"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <defs>
-        <linearGradient
-          id="wa-grad-official"
-          x1="85.915"
-          x2="86.535"
-          y1="32.567"
-          y2="137.092"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor="#57d163" />
-          <stop offset="1" stopColor="#23b33a" />
-        </linearGradient>
-      </defs>
+      {!bodyColor && (
+        <defs>
+          <linearGradient
+            id="wa-grad-official"
+            x1="85.915"
+            x2="86.535"
+            y1="32.567"
+            y2="137.092"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#57d163" />
+            <stop offset="1" stopColor="#23b33a" />
+          </linearGradient>
+        </defs>
+      )}
       {/* Outer border / shadow */}
       <path
         fill="#ffffff"
@@ -25,7 +28,7 @@ export function WhatsAppIcon({ className = "w-8 h-8" }: { className?: string }) 
       />
       {/* Green Bubble Body */}
       <path
-        fill="url(#wa-grad-official)"
+        fill={bodyColor ?? "url(#wa-grad-official)"}
         d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.313-6.179 22.558 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.517 31.126 8.523h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.928z"
       />
       {/* White Handset */}

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { useCart } from "./cart-provider";
 import { useLang, useT } from "./i18n";
+import OldPrice from "./old-price";
 import { formatPrice, localize, sizeLabel, type ProductDetail } from "../product-data";
 
 const font = "[font-family:Inter,_'Inter_Placeholder',_sans-serif]";
@@ -27,7 +28,10 @@ function Check() {
   );
 }
 
-/** Mobile-only product screen (below the md breakpoint): hero image, info, tabs, format picker, CTA. */
+/**
+ * Product screen for every width: hero image, info, tabs, format picker, CTA.
+ * Below lg it is one column; lg and up the image stands beside the same blocks.
+ */
 export default function ProductMobile({ product }: { product: ProductDetail }) {
   const [sizeIndex, setSizeIndex] = useState(0);
   const [tab, setTab] = useState(0);
@@ -41,12 +45,15 @@ export default function ProductMobile({ product }: { product: ProductDetail }) {
   const { lang } = useLang();
   const t = useT();
   const p = localize(product, lang);
-  const size = product.sizes[sizeIndex];
+  // the list of sizes can get shorter when the database answers
+  const selected = Math.max(0, Math.min(sizeIndex, product.sizes.length - 1));
+  const size = product.sizes[selected];
+  const soldOut = product.inStock === false;
   const image = product.images[0] || "";
 
   useEffect(() => setMounted(true), []);
 
-  const item = () => size && { slug: product.slug, name: product.name, size: size.label, price: size.price, qty: 1, image: product.images[0] };
+  const item = () => size && !soldOut && { slug: product.slug, name: product.name, size: size.label, price: size.price, qty: 1, image: product.images[0] };
 
   function addToCart() {
     const it = item();
@@ -88,9 +95,9 @@ export default function ProductMobile({ product }: { product: ProductDetail }) {
   ].filter(Boolean) as string[];
 
   return (
-    <div className={`relative w-full bg-white ${font}`}>
+    <div className={`relative w-full bg-white md:max-lg:mx-auto md:max-lg:max-w-xl lg:mx-auto lg:grid lg:max-w-337.5 lg:grid-cols-2 lg:items-start lg:gap-10 lg:bg-transparent ${font}`}>
       {/* Image stage */}
-      <div className="relative w-full overflow-hidden bg-[#EAE3D2]">
+      <div className="relative w-full overflow-hidden bg-[#EAE3D2] md:max-lg:rounded-[28px] lg:sticky lg:top-6 lg:rounded-[28px]">
         {p.badge && (
           <span className="absolute top-4 start-4 z-10 rounded-xl border-2 border-white bg-white/25 px-3.5 py-1.5 text-base font-semibold text-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] backdrop-blur-sm [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]">
             {p.badge}
@@ -102,27 +109,28 @@ export default function ProductMobile({ product }: { product: ProductDetail }) {
         <img src={image} alt={p.name} className="relative mx-auto block aspect-square w-full object-cover" />
       </div>
 
-      <div className="relative px-5 pt-5">
-        <h1 className="text-[1.75rem] font-bold leading-8 tracking-[-0.5px] text-[#2B2B2B]">{p.name}</h1>
-        {p.short && <p className="mt-1.5 text-base font-medium text-[#344E2F]">{p.short}</p>}
+      <div className="relative px-5 pt-5 lg:overflow-hidden lg:rounded-t-[28px] lg:bg-white lg:px-9 lg:pt-9">
+        <h1 className="text-[1.75rem] font-bold leading-8 tracking-[-0.5px] text-[#2B2B2B] lg:text-[2.75rem] lg:leading-[3.1rem] lg:tracking-[-1.2px]">{p.name}</h1>
+        {p.short && <p className="mt-1.5 text-base font-medium text-[#344E2F] lg:mt-2.5 lg:text-xl">{p.short}</p>}
 
         {size && (
-          <div className="mt-3 flex items-center gap-3" aria-live="polite">
-            <span className="text-2xl font-bold text-[#2B2B2B]">{formatPrice(size.price, lang)}</span>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2" aria-live="polite">
+            <span className="text-2xl font-bold text-[#2B2B2B] lg:text-[2.25rem]">{formatPrice(size.price, lang)}</span>
+            <OldPrice size={size} lang={lang} />
             <span className="rounded-full bg-[#F3EAD3] px-3 py-1 text-sm font-semibold text-[#9C7F3C]">{sizeLabel(size.label, lang)}</span>
-            <span className="ms-auto flex items-center gap-1.5 text-sm text-[#6B8F4E]">
-              <span className="h-2 w-2 rounded-full bg-[#6B8F4E]" aria-hidden="true" />
-              {t("En stock", "متوفر")}
+            <span className={`ms-auto flex items-center gap-1.5 text-sm ${soldOut ? "text-[#B3261E]" : "text-[#6B8F4E]"}`}>
+              <span className="h-2 w-2 rounded-full bg-current" aria-hidden="true" />
+              {soldOut ? t("Épuisé", "نفد من المخزون") : t("En stock", "متوفر")}
             </span>
           </div>
         )}
 
         {/* Soft wave divider */}
-        <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" className="-mx-5 mt-4 block h-8 w-[calc(100%+2.5rem)] text-[#F5F1E8]">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" className="-mx-5 mt-4 block h-8 w-[calc(100%+2.5rem)] text-[#F5F1E8] lg:-mx-9 lg:mt-6 lg:h-10 lg:w-[calc(100%+4.5rem)]">
           <path d="M0 22C60 4 120 4 200 18s150 20 200 2v20H0Z" fill="currentColor" />
         </svg>
 
-        <div className="-mx-5 bg-[#F5F1E8] px-5 pb-10">
+        <div className="-mx-5 bg-[#F5F1E8] px-5 pb-10 lg:-mx-9 lg:px-9 lg:pb-0">
           {/* Info tabs */}
           {tabs.length > 0 && (
             <>
@@ -154,9 +162,9 @@ export default function ProductMobile({ product }: { product: ProductDetail }) {
           {product.sizes.length > 0 && (
             <div className="mt-6">
               <h2 className="text-base font-semibold text-[#2B2B2B]">{t("Choisir le format", "اختر الحجم")}</h2>
-              <div role="radiogroup" aria-label={t("Format", "الحجم")} className="mt-3 grid grid-cols-3 gap-2.5">
+              <div role="radiogroup" aria-label={t("Format", "الحجم")} className="mt-3 grid grid-cols-3 gap-2.5 lg:max-w-[28rem] lg:gap-3.5">
                 {product.sizes.map((s, i) => {
-                  const on = i === sizeIndex;
+                  const on = i === selected;
                   return (
                     <button
                       key={s.label}
@@ -169,6 +177,7 @@ export default function ProductMobile({ product }: { product: ProductDetail }) {
                       <span className="text-[0.95rem] font-semibold text-[#2B2B2B]">{sizeLabel(s.label, lang)}</span>
                       <img src={image} alt="" className="aspect-square w-full rounded-lg object-cover" />
                       <span className="text-[0.95rem] font-bold text-[#2B2B2B]">{formatPrice(s.price, lang)}</span>
+                      <OldPrice size={s} lang={lang} percent={false} />
                     </button>
                   );
                 })}
@@ -176,33 +185,37 @@ export default function ProductMobile({ product }: { product: ProductDetail }) {
             </div>
           )}
 
-          <button
-            ref={btnRef}
-            type="button"
-            onClick={addToCart}
-            disabled={!size}
-            className="mt-6 flex bg-[#344E2F] h-14 w-full items-center justify-center gap-2.5 rounded-2xl text-lg font-semibold text-white shadow-[0_6px_16px_rgba(52,78,47,0.3)] transition-all active:scale-[0.98] disabled:opacity-50"
-          >
-            {added ? (
-              <>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                {t("Ajouté au panier", "تمت الإضافة إلى السلة")}
-              </>
-            ) : (
-              t("Ajouter au panier", "أضف إلى السلة")
-            )}
-          </button>
+          <div className="mt-6 flex flex-col gap-3 lg:flex-row">
+            <button
+              ref={btnRef}
+              type="button"
+              onClick={addToCart}
+              disabled={!size || soldOut}
+              className="flex bg-[#344E2F] h-14 w-full items-center justify-center gap-2.5 rounded-2xl text-lg font-semibold text-white shadow-[0_6px_16px_rgba(52,78,47,0.3)] transition-all active:scale-[0.98] disabled:opacity-50"
+            >
+              {added ? (
+                <>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  {t("Ajouté au panier", "تمت الإضافة إلى السلة")}
+                </>
+              ) : soldOut ? (
+                t("Épuisé", "نفد من المخزون")
+              ) : (
+                t("Ajouter au panier", "أضف إلى السلة")
+              )}
+            </button>
 
-          <button
-            type="button"
-            onClick={buyNow}
-            disabled={!size}
-            className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-[#C6A664] text-lg font-bold text-[#2B2B2B] shadow-[0_4px_14px_rgba(198,166,100,0.45)] transition-all hover:bg-[#b99a58] active:scale-[0.98] disabled:opacity-50"
-          >
-            {t("Acheter maintenant", "اشترِ الآن")}
-          </button>
+            <button
+              type="button"
+              onClick={buyNow}
+              disabled={!size || soldOut}
+              className="flex h-14 w-full items-center justify-center rounded-2xl bg-[#C6A664] text-lg font-bold text-[#2B2B2B] shadow-[0_4px_14px_rgba(198,166,100,0.45)] transition-all hover:bg-[#b99a58] active:scale-[0.98] disabled:opacity-50"
+            >
+              {t("Acheter maintenant", "اشترِ الآن")}
+            </button>
+          </div>
 
-          <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full bg-[#E4EDE0] px-4 py-1.5 text-sm text-[#344E2F]">
+          <p className="mx-auto mt-4 flex w-fit lg:mx-0 items-center gap-2 rounded-full bg-[#E4EDE0] px-4 py-1.5 text-sm text-[#344E2F]">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z" /><path d="M14 9h4l3 3v4h-7z" /><circle cx="6" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>
             {t("Paiement à la livraison", "الدفع عند الاستلام")}
           </p>

@@ -502,6 +502,7 @@ function PageTransitionShared({
 }
 
 export {
+  bandFrames,
   PageTransition,
   PageTransitionShared,
   type PageTransitionProps,

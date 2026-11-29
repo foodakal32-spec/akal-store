@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { useStoreSettings } from "../../lib/store-settings";
 
 export type Lang = "fr" | "ar";
 
@@ -8,18 +9,21 @@ const KEY = "akal-lang";
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "fr", setLang: () => {} });
 
 /**
- * Site language (French by default). Stored in the browser; sets <html lang>.
+ * Site language: the visitor's choice, stored in the browser; until then the shop's default
+ * (set in the dashboard, French otherwise). Sets <html lang>.
  * The text direction is NOT set on <html>: Chromium renders the page-transition
  * snapshots blank when the root is right-to-left. <LangDir> applies it inside
  * the transition wrapper instead.
  */
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("fr");
+  const { defaultLang } = useStoreSettings();
+  const [choice, setChoice] = useState<Lang | null>(null);
+  const lang: Lang = choice ?? defaultLang;
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(KEY);
-      if (saved === "ar" || saved === "fr") setLangState(saved);
+      if (saved === "ar" || saved === "fr") setChoice(saved);
     } catch {
       /* ignore */
     }
@@ -32,7 +36,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
+    setChoice(l);
     try {
       window.localStorage.setItem(KEY, l);
     } catch {

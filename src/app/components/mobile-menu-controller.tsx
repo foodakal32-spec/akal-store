@@ -2,6 +2,11 @@
 
 import { useEffect } from "react";
 
+// A page can render more than one header (desktop + phone), so several controllers listen.
+// Each event must be handled once, otherwise the menu opens and instantly closes again.
+const handled = new WeakSet<Event>();
+const claim = (e: Event) => (handled.has(e) ? false : (handled.add(e), true));
+
 /**
  * Makes the cloned hero navigation's hamburger work on phones and tablets.
  * The toggle is the element marked [data-menu-toggle]; it opens/closes the
@@ -22,6 +27,7 @@ export default function MobileMenuController() {
     };
 
     const onClick = (e: MouseEvent) => {
+      if (!claim(e)) return;
       const target = e.target as Element | null;
       const toggle = target?.closest("[data-menu-toggle]");
       if (toggle) {
@@ -36,6 +42,7 @@ export default function MobileMenuController() {
     };
 
     const onKey = (e: KeyboardEvent) => {
+      if (!claim(e)) return;
       const target = e.target as Element | null;
       if ((e.key === "Enter" || e.key === " ") && target?.closest("[data-menu-toggle]")) {
         e.preventDefault();

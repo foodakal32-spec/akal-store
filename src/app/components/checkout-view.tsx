@@ -6,9 +6,10 @@ import SiteLink from "./site-link";
 import OfferButton from "./offer-button";
 import { useCart } from "./cart-provider";
 import { useLang, useT } from "./i18n";
-import { itemName, newOrderId, saveOrder } from "./orders";
+import { itemName, newOrderId, saveOrder, sendOrder } from "./orders";
 import { normalizeMoroccanPhone, sortedCities } from "../checkout-data";
-import { FREE_SHIPPING_FROM, formatPrice, shippingFor, sizeLabel } from "../product-data";
+import { formatPrice, sizeLabel } from "../product-data";
+import { shippingCost, useStoreSettings } from "../../lib/store-settings";
 
 const font = "[font-family:Inter,_'Inter_Placeholder',_sans-serif]";
 const field = `w-full h-14 rounded-2xl border border-black/15 bg-white px-5 text-base text-color-001 outline-none focus:border-[#1E504D] focus:ring-2 focus:ring-[#1E504D]/20 aria-[invalid=true]:border-[#B3261E] ${font}`;
@@ -17,7 +18,7 @@ type Errors = Partial<Record<"name" | "phone" | "city" | "address", string>>;
 
 /** Checkout form: delivery details, cash on delivery, order summary. */
 export default function CheckoutView() {
-  const { items, total: subtotal, count, ready } = useCart();
+  const { items, total: subtotal, count, ready, pricesReady, blocked } = useCart();
   const { lang } = useLang();
   const t = useT();
   const router = useRouter();
@@ -25,7 +26,8 @@ export default function CheckoutView() {
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
 
-  const shipping = shippingFor(subtotal);
+  const settings = useStoreSettings();
+  const shipping = shippingCost(subtotal, settings);
   const total = subtotal + shipping;
 
   if (!ready) return <p className={`py-20 text-center text-base text-muted-foreground ${font}`}>{t("Chargement…", "جارٍ التحميل…")}</p>;
@@ -56,6 +58,7 @@ export default function CheckoutView() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    if (!pricesReady || blocked) return;
     const { errs, phone } = validate();
     setErrors(errs);
     if (Object.keys(errs).length || !phone) {
@@ -65,7 +68,7 @@ export default function CheckoutView() {
     }
     setSending(true);
     const id = newOrderId();
-    saveOrder({
+    const order = {
       id,
       createdAt: new Date().toISOString(),
       name: form.name.trim(),
@@ -77,7 +80,9 @@ export default function CheckoutView() {
       subtotal,
       shipping,
       total,
-    });
+    };
+    saveOrder(order);
+    void sendOrder(order).catch(() => {});
     // The cart is emptied on the confirmation page, so this page never flashes "empty cart".
     router.push(`/commande/confirmation?n=${encodeURIComponent(id)}`);
   }
@@ -222,10 +227,16 @@ export default function CheckoutView() {
         </dl>
         {shipping > 0 && (
           <p className={`text-sm text-[#1E504D] ${font}`}>
-            {t(`Livraison offerte dès ${formatPrice(FREE_SHIPPING_FROM, "fr")}.`, `التوصيل مجاني ابتداءً من ${formatPrice(FREE_SHIPPING_FROM, "ar")}.`)}
+            {t(`Livraison offerte dès ${formatPrice(settings.freeShippingFrom, "fr")}.`, `التوصيل مجاني ابتداءً من ${formatPrice(settings.freeShippingFrom, "ar")}.`)}
           </p>
         )}
-        <OfferButton variant="block" submit disabled={sending} className="w-full" label={sending ? t("Envoi en cours…", "جارٍ الإرسال…") : t("Valider la commande", "تأكيد الطلب")} />
+        {blocked && (
+          <p role="alert" className={`rounded-2xl bg-[#FDE8E4] p-4 text-sm font-semibold text-[#B3261E] ${font}`}>
+            {t("Un article n'est plus disponible. ", "أحد المنتجات لم يعد متوفراً. ")}
+            <SiteLink href="/panier" className="underline">{t("Modifier le panier", "عدّل السلة")}</SiteLink>
+          </p>
+        )}
+        <OfferButton variant="block" submit disabled={sending || blocked || !pricesReady} className="w-full" label={sending ? t("Envoi en cours…", "جارٍ الإرسال…") : t("Valider la commande", "تأكيد الطلب")} />
         <p className={`text-xs leading-5 text-muted-foreground ${font}`}>
           {t("En validant, vous acceptez nos ", "بتأكيد الطلب، أنت توافق على ")}
           <SiteLink href="/politiques/conditions" className="underline">{t("conditions de vente", "شروط البيع")}</SiteLink>

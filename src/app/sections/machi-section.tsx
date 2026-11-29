@@ -1,14 +1,5 @@
-import { T } from "../components/i18n";
-import SiteLink from "../components/site-link";
-import Tile, { type TileData } from "../components/tile";
-import { Tile_cids } from "../_cids";
-const Tile_data: TileData[] = [
-    { ariaLabel: "100%", text: "100%", description: "Fait à la main", descriptionAr: "مصنوع يدوياً" },
-    { ariaLabel: "0", text: "0", description: "Conservateur", descriptionAr: "مواد حافظة" },
-    { ariaLabel: "100%", text: "100%", description: "Produits naturels", descriptionAr: "منتجات طبيعية" }
-];
-/** Machi section. */
-export default function MachiSection({ tileData = Tile_data } = {}) {
+/** Picture banner. The "Notre histoire" text, figures and button below it were removed. */
+export default function MachiSection() {
   return (
     <div className="text-center w-full flex relative py-25 px-10 flex-col justify-start items-center content-center shrink-0 overflow-clip max-lg:py-20 max-lg:px-5 2xl:py-30 2xl:px-15" data-cid="n173" id="our-story">
       <div className="w-full max-w-337.5 flex relative flex-col justify-start items-center content-start shrink-0 gap-14 max-lg:gap-10 2xl:items-center 2xl:content-center 2xl:gap-24 2xl:[flex-direction:initial]" data-cid="n174">
@@ -28,51 +19,6 @@ export default function MachiSection({ tileData = Tile_data } = {}) {
                   AKAL
                 </span>
               </h1>
-            </div>
-          </div>
-        </div>
-        <div className="w-300 flex relative flex-col justify-start items-center content-start shrink-0 gap-12 max-md:w-[20.9375rem] max-lg:gap-9 md:max-lg:w-182 2xl:w-[39.1875rem] 2xl:flex-1" data-cid="n185">
-          <div className="w-full flex relative flex-col justify-start items-center content-start shrink-0 gap-6" data-cid="n186">
-            <div className="w-[84.7px] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n187">
-              <p className="block text-accent [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-[0.8125rem] font-semibold leading-[1rem] tracking-[1.04px] uppercase [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n188" dir="auto">
-                <T fr={"Notre histoire"} ar={"قصتنا"} />
-              </p>
-            </div>
-            <div className="w-full flex relative flex-col justify-start shrink-0 whitespace-pre-wrap [word-break:break-word] [overflow-wrap:break-word] max-md:w-[20.9375rem] md:max-lg:w-182 2xl:w-[39.1875rem]" data-cid="n189">
-              <h1 className="block text-white [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-[2.5rem] font-bold leading-[2.75rem] tracking-[-1.56px] [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11'] max-lg:text-[1.875rem] max-lg:leading-9 max-lg:tracking-[-1.2px] 2xl:text-[4rem] 2xl:leading-[4.1875rem] 2xl:tracking-[-1.92px]" data-cid="n190" data-component="heading" dir="auto">
-                <T fr={"Fait main,"} ar={"مصنوع يدوياً،"} />
-              </h1>
-              <h2 className="block text-white [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-[2.5rem] font-bold leading-[2.75rem] tracking-[-1.56px] [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11'] max-lg:text-[1.875rem] max-lg:leading-9 max-lg:tracking-[-1.2px] 2xl:text-[4rem] 2xl:leading-[4.1875rem] 2xl:tracking-[-1.92px]" data-cid="n191" data-component="heading" dir="auto">
-                <T fr={"avec le plus grand soin"} ar={"بكل عناية"} />
-              </h2>
-            </div>
-            <div className="mx-auto w-full max-w-130 flex relative flex-col justify-start shrink-0 whitespace-pre-wrap [word-break:break-word] [overflow-wrap:break-word]" data-cid="n192">
-              <p className="block text-white/75 [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-base leading-[1.6875rem] [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11'] 2xl:text-xl 2xl:leading-7.5" data-cid="n193" dir="auto">
-                <T fr={"Produits naturels, faits maison et 100% à la main, sans conservateurs."} ar={"منتجات طبيعية منزلية الصنع، مصنوعة يدوياً 100% وبدون مواد حافظة."} />
-              </p>
-            </div>
-          </div>
-          <div className="w-full flex relative pt-8 justify-center items-center content-start shrink-0 gap-8 max-lg:pt-6 max-lg:gap-4 after:content-[''] after:block after:absolute after:inset-0" data-cid="n195">
-            {tileData.map((d, i) => <Tile key={i} d={d} cids={Tile_cids[i]} />)}
-          </div>
-          <div className="contents min-w-0" data-cid="n214">
-            <div className="block relative shrink-0" data-cid="n215">
-              <SiteLink className="w-[14.3875rem] h-[3.9375rem] flex relative py-5.5 px-10 rounded-[99px] justify-center items-center content-center gap-2 overflow-clip text-primary bg-color-001 cursor-pointer after:content-[''] after:block after:absolute after:inset-0 after:w-[14.3875rem] after:h-[3.9375rem] after:rounded-tl-[99px]" data-cid="n216" data-component="link" href="/#organic-beans">
-                <div className="w-[9.3875rem] h-[1.1875rem] flex relative flex-col justify-start items-center content-center shrink-0 overflow-clip" data-cid="n217">
-                  <div className="w-[9.3875rem] flex relative flex-col justify-start items-center content-center shrink-0" data-cid="n218">
-                    <div className="w-[9.3875rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n219">
-                      <p className="block text-background [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-base font-semibold leading-[1.1875rem] text-center [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n220" dir="auto">
-                        <T fr={"Nos valeurs"} ar={"قيمنا"} />
-                      </p>
-                    </div>
-                    <div className="w-[9.3875rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n221">
-                      <p className="block text-background [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-base font-semibold leading-[1.1875rem] text-center [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n222" dir="auto">
-                        <T fr={"Nos valeurs"} ar={"قيمنا"} />
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </SiteLink>
             </div>
           </div>
         </div>

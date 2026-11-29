@@ -10,6 +10,10 @@ import { FeatureCard_styles } from "../_styles";
 import { featureCardData as featureCardDataContent } from "../content";
 import { HeroText, HeroTitle } from "../components/hero-rotator";
 import HeroMobile from "./hero-mobile";
+import HeroSlideTerroir from "./hero-slide-terroir";
+import HeroSlideDelivery from "./hero-slide-delivery";
+import HeroSlider from "./hero-slider";
+import AnnouncementBar from "../components/announcement-bar";
 /** Hero section — the page's lead block. */
 export default function HeroSection({ featureCardData = featureCardDataContent } = {}) {
   return (
@@ -26,7 +30,7 @@ export default function HeroSection({ featureCardData = featureCardDataContent }
           <div dir="ltr" className="w-[89.3px] h-9 flex relative justify-between items-center content-center shrink-0 max-md:w-full max-lg:h-18 md:max-lg:w-full" data-cid="n18">
 <div className="hidden max-lg:flex items-center gap-1"><SearchButton /><NavCartLink className="flex" /></div>
             <div className="w-[89.3px] flex relative max-lg:static flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n19">
-<SiteLink className="block max-md:hidden cursor-pointer max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:-translate-x-1/2 max-lg:-translate-y-1/2" href="/" aria-label="AKAL"><img src="/assets/logo.png.png" alt="AKAL أكال" width="52" height="52" className="h-13 w-13 rounded-full object-cover shadow-md" /></SiteLink>
+<SiteLink className="block max-md:hidden cursor-pointer max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:-translate-x-1/2 max-lg:-translate-y-1/2 lg:translate-x-6" href="/" aria-label="AKAL"><img src="/assets/logo.png.png" alt="AKAL أكال" width="52" height="52" className="h-13 w-13 rounded-full object-cover shadow-md" /></SiteLink>
             </div>
             <div className="flex items-center gap-2">
             <div data-menu-toggle role="button" tabIndex={0} aria-expanded="false" aria-label="Ouvrir le menu" className="hidden max-lg:w-8 max-lg:h-8 max-lg:block max-lg:relative max-lg:shrink-0 max-lg:cursor-pointer" data-cid="n22">
@@ -48,26 +52,15 @@ export default function HeroSection({ featureCardData = featureCardDataContent }
           <div className="w-auto flex items-center gap-3 relative shrink-0" data-cid="n41">
             <LangSwitch />
             <NavCartLink className="flex max-lg:hidden" />
-            <SiteLink className="max-lg:hidden w-[10.6875rem] h-[3.9375rem] flex relative py-5.5 px-10 rounded-[99px] justify-center items-center content-center gap-2 overflow-clip text-primary bg-background cursor-pointer after:content-[''] after:block after:absolute after:inset-0 after:w-[10.6875rem] after:h-[3.9375rem] after:rounded-tl-[99px]" data-cid="n42" data-component="link" href={"https://wa.me/message/GMPBRPK6QRRNM1"} target="_blank">
-              <div className="w-[5.6875rem] h-[1.1875rem] flex relative flex-col justify-start items-center content-center shrink-0 overflow-clip" data-cid="n43">
-                <div className="w-[5.6875rem] flex relative flex-col justify-start items-center content-center shrink-0" data-cid="n44">
-                  <div className="w-[5.6875rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n45">
-                    <p className="block text-color-001 [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-base font-semibold leading-[1.1875rem] text-center [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n46" dir="auto">
-                      <T fr="WhatsApp" ar="واتساب" />
-                    </p>
-                  </div>
-                  <div className="w-[5.6875rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap" data-cid="n47">
-                    <p className="block text-color-001 [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-base font-semibold leading-[1.1875rem] text-center [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n48" dir="auto">
-                      <T fr="WhatsApp" ar="واتساب" />
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </SiteLink>
           </div>
         </nav>
       </div>
-      <HeroMobile />
+      <AnnouncementBar className="announce--hero" />
+      <HeroSlider>
+        <HeroMobile />
+        <HeroSlideTerroir />
+        <HeroSlideDelivery />
+      </HeroSlider>
       <div className="hidden h-[23.3125rem] absolute bottom-0 inset-x-0 z-1 pb-15 px-8 flex-col justify-start items-start content-start shrink-0 gap-7 max-md:h-auto max-lg:pb-10 max-lg:px-5 max-lg:gap-6 md:max-lg:h-[18.5625rem] 2xl:h-63 2xl:px-15 2xl:justify-between 2xl:items-end 2xl:content-end 2xl:[flex-direction:initial] 2xl:gap-[initial] max-md:top-[11.5rem] max-md:bottom-0 max-md:pb-0 max-md:items-center max-md:content-center" data-cid="n49">
         <div className="w-full flex relative flex-col justify-start items-start content-start shrink-0 gap-9 max-lg:gap-7 2xl:w-2/5 max-md:items-center" data-cid="n50">
           <div className="flex relative flex-col justify-start items-start content-start shrink-0 gap-5 max-md:items-center" data-cid="n51">

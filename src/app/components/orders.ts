@@ -1,12 +1,14 @@
 "use client";
 
-// Orders are kept in this browser only: the site is static and has no server to receive them.
+// Orders are kept in the customer's browser and, once Supabase is connected, also sent to the shop's database.
 // The customer finishes the order by sending its summary on WhatsApp (see order-confirmation.tsx).
 
+import { getSupabase } from "../../lib/supabase";
 import type { CartItem } from "./cart-provider";
 import type { Lang } from "./i18n";
 import { cityLabel } from "../checkout-data";
-import { formatPrice, localize, productDetails, sizeLabel } from "../product-data";
+import { formatPrice, localize, sizeLabel } from "../product-data";
+import { getProducts } from "../../lib/store-products";
 
 export type Order = {
   id: string;
@@ -31,7 +33,19 @@ export function newOrderId() {
   return `AK-${ymd}-${rand}`;
 }
 
-function readAll(): Order[] {
+/** Sends the order to the shop's database so it appears in the dashboard. Does nothing until Supabase is connected. */
+export async function sendOrder(order: Order) {
+  const sb = getSupabase();
+  if (!sb) return;
+  // the date and the status are set by the database
+  const { createdAt: _, ...row } = order;
+  const { error } = await sb.from("orders").insert(row);
+  // the customer still confirms on WhatsApp, so a failure must not block the order
+  if (error) console.error("Order not saved in the database:", error.message);
+}
+
+/** The orders placed from this browser. */
+export function readAll(): Order[] {
   try {
     const list = JSON.parse(window.localStorage.getItem(KEY) || "[]");
     return Array.isArray(list) ? list : [];
@@ -55,7 +69,7 @@ export function getOrder(id: string): Order | undefined {
 }
 
 export function itemName(slug: string, fallback: string, lang: Lang) {
-  const p = productDetails.find((d) => d.slug === slug);
+  const p = getProducts().find((d) => d.slug === slug);
   return p ? localize(p, lang).name : fallback;
 }
 

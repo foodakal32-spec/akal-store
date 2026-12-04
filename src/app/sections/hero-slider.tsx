@@ -1,20 +1,19 @@
 "use client";
 
 import { Children, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { bandFrames } from "@/components/animate-ui/components/page-transition";
 import { useLang, useT } from "../components/i18n";
 
 const DELAY = 6000;
 
 /**
  * Home hero carousel. Slides are stacked in one grid cell (the hero takes the tallest one, so nothing jumps)
- * and change with the same "bands" reveal as page navigation. Auto-advances, supports finger swipe and dots; pauses while the visitor is using it
+ * and change with a plain fade. Auto-advances, supports finger swipe and dots; pauses while the visitor is using it
  * and does not auto-play for people who prefer reduced motion.
  */
 export default function HeroSlider({ children }: { children: ReactNode }) {
   const slides = Children.toArray(children);
   const count = slides.length;
-  const [{ index, previous, back }, setSlide] = useState({ index: 0, previous: -1, back: false });
+  const [{ index, previous }, setSlide] = useState({ index: 0, previous: -1, back: false });
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [pointing, setPointing] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -31,20 +30,13 @@ export default function HeroSlider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(id);
   }, [index, paused, count]);
 
-  // the new slide is revealed band by band over the old one, which stays still underneath
+  // plain change: the new slide fades in over the old one
   useLayoutEffect(() => {
     const el = slideRefs.current[index];
     if (previous < 0 || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = el.getBoundingClientRect();
-    // like the page transition, the bands split the part of the slide that is on screen
-    const top = Math.min(Math.max(0, -rect.top), rect.height);
-    const bottom = Math.max(top, Math.min(rect.height, window.innerHeight - rect.top));
-    const animation = el.animate(
-      { clipPath: bandFrames(back, { width: rect.width, x: 0, y: 0, top, bottom }) },
-      { duration: 700, easing: "linear" },
-    );
+    const animation = el.animate({ opacity: [0, 1] }, { duration: 350, easing: "ease-out" });
     return () => animation.cancel();
-  }, [index, previous, back]);
+  }, [index, previous]);
 
   const show = (next: number, backwards: boolean) =>
     setSlide((s) => (next === s.index ? s : { index: next, previous: s.index, back: backwards }));

@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { getSupabase } from "../../lib/supabase";
-import { DEFAULT_SETTINGS, fromRow, isOutdated, lacksList, publishSettings, toRow, type SettingsRow, type StoreSettings } from "../../lib/store-settings";
+import { DEFAULT_SETTINGS, fromRow, isOutdated, lacksList, lacksSections, publishSettings, toRow, type SettingsRow, type StoreSettings } from "../../lib/store-settings";
 import { productDetails } from "../product-data";
 import { readAll, type Order } from "./orders";
 import { tr } from "./admin-lang";
@@ -151,20 +151,21 @@ export function useAdminSettings(demo: boolean, signedIn: boolean) {
   const [error, setError] = useState("");
   const [outdated, setOutdated] = useState(false);
   const [noList, setNoList] = useState(false);
+  const [noSections, setNoSections] = useState(false);
 
   useEffect(() => {
     const sb = getSupabase();
     if (demo || !sb || !signedIn) return;
     void sb.from("store_settings").select("*").eq("id", 1).maybeSingle().then(({ data, error }) => {
       if (error) setError(missingTable(error.message));
-      else if (data) { setSettings(fromRow(data as SettingsRow)); setOutdated(isOutdated(data as SettingsRow)); setNoList(lacksList(data as SettingsRow)); setLoaded(true); }
+      else if (data) { setSettings(fromRow(data as SettingsRow)); setOutdated(isOutdated(data as SettingsRow)); setNoList(lacksList(data as SettingsRow)); setNoSections(lacksSections(data as SettingsRow)); setLoaded(true); }
     });
   }, [demo, signedIn]);
 
   /** Returns an error message, or "" once saved. */
   const save = async (next: StoreSettings) => {
     if (!demo) {
-      const { error, count } = await getSupabase()!.from("store_settings").update(toRow(next, outdated, noList), { count: "exact" }).eq("id", 1);
+      const { error, count } = await getSupabase()!.from("store_settings").update(toRow(next, outdated, noList, noSections), { count: "exact" }).eq("id", 1);
       if (error) return missingTable(error.message);
       if (!count) return tr("لم يتم الحفظ: هذا الحساب لا يملك صلاحية المدير.", "Non enregistré : ce compte n’a pas les droits d’administrateur.");
       publishSettings(next);
@@ -177,6 +178,6 @@ export function useAdminSettings(demo: boolean, signedIn: boolean) {
     return "";
   };
 
-  return { settings, loaded, error, outdated: !demo && outdated, noList: !demo && noList, save };
+  return { settings, loaded, error, outdated: !demo && outdated, noList: !demo && noList, noSections: !demo && noSections, save };
 }
 export type SettingsStore = ReturnType<typeof useAdminSettings>;

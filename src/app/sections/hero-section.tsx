@@ -10,7 +10,6 @@ import { FeatureCard_styles } from "../_styles";
 import { featureCardData as featureCardDataContent } from "../content";
 import { HeroText, HeroTitle } from "../components/hero-rotator";
 import HeroMobile from "./hero-mobile";
-import HeroSlideTerroir from "./hero-slide-terroir";
 import HeroSlideDelivery from "./hero-slide-delivery";
 import HeroSlider from "./hero-slider";
 import AnnouncementBar from "../components/announcement-bar";
@@ -58,7 +57,6 @@ export default function HeroSection({ featureCardData = featureCardDataContent }
       <AnnouncementBar className="announce--hero" />
       <HeroSlider>
         <HeroMobile />
-        <HeroSlideTerroir />
         <HeroSlideDelivery />
       </HeroSlider>
       <div className="hidden h-[23.3125rem] absolute bottom-0 inset-x-0 z-1 pb-15 px-8 flex-col justify-start items-start content-start shrink-0 gap-7 max-md:h-auto max-lg:pb-10 max-lg:px-5 max-lg:gap-6 md:max-lg:h-[18.5625rem] 2xl:h-63 2xl:px-15 2xl:justify-between 2xl:items-end 2xl:content-end 2xl:[flex-direction:initial] 2xl:gap-[initial] max-md:top-[11.5rem] max-md:bottom-0 max-md:pb-0 max-md:items-center max-md:content-center" data-cid="n49">

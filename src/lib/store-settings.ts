@@ -32,6 +32,7 @@ export type StoreSettings = {
   announcementFr: string; // the single own message of older versions, now part of the list once saved
   announcementAr: string;
   whatsappFloat: boolean;
+  hiddenSections: string[]; // home-page sections hidden from the dashboard (ids from lib/home-sections.ts)
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
@@ -43,6 +44,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   announcementFr: "",
   announcementAr: "",
   whatsappFloat: true,
+  hiddenSections: [],
 };
 
 /** The last four columns are missing until the newer SQL has been run. */
@@ -55,10 +57,13 @@ export type SettingsRow = {
   announcement_ar?: string;
   whatsapp_float?: boolean;
   announcements?: unknown; // its own, later column (supabase/announcements.sql)
+  hidden_sections?: unknown; // its own, later column (supabase/sections.sql)
 };
 const readList = (v: unknown): Announcement[] | null =>
   Array.isArray(v) ? v.map((m) => ({ fr: String(m?.fr ?? ""), ar: String(m?.ar ?? "") })) : null;
 export const lacksList = (r: SettingsRow) => r.announcements === undefined;
+const readSections = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+export const lacksSections = (r: SettingsRow) => r.hidden_sections === undefined;
 
 /** The messages in force: the saved list, or the built-in ones after the older single message. */
 export function announcementList(s: Pick<StoreSettings, "announcements" | "announcementFr" | "announcementAr">): Announcement[] {
@@ -76,9 +81,10 @@ export const fromRow = (r: SettingsRow): StoreSettings => ({
   announcementFr: r.announcement_fr ?? "",
   announcementAr: r.announcement_ar ?? "",
   whatsappFloat: r.whatsapp_float ?? true,
+  hiddenSections: readSections(r.hidden_sections),
 });
 /** An outdated table only gets the columns it has, so the older settings can still be saved. */
-export const toRow = (s: StoreSettings, outdated = false, noList = false): SettingsRow => ({
+export const toRow = (s: StoreSettings, outdated = false, noList = false, noSections = false): SettingsRow => ({
   shipping_fee: s.shippingFee,
   free_shipping_from: s.freeShippingFrom,
   announcement: s.announcement,
@@ -86,6 +92,7 @@ export const toRow = (s: StoreSettings, outdated = false, noList = false): Setti
     ? {}
     : { default_lang: s.defaultLang, announcement_fr: s.announcementFr, announcement_ar: s.announcementAr, whatsapp_float: s.whatsappFloat }),
   ...(outdated || noList ? {} : { announcements: s.announcements }),
+  ...(outdated || noSections ? {} : { hidden_sections: s.hiddenSections }),
 });
 
 export const shippingCost = (subtotal: number, s: StoreSettings) => (subtotal >= s.freeShippingFrom ? 0 : s.shippingFee);

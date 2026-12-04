@@ -1,27 +1,7 @@
 import FooterLegalLinks from "../components/footer-legal-links";
 import { T } from "../components/i18n";
-import Tile2 from "../components/tile2";
-import Tile3 from "../components/tile3";
-import Logo, { type LogoData } from "../components/logo";
-import Tile4 from "../components/tile4";
-import Tile5 from "../components/tile5";
-import Logo2, { type Logo2Data } from "../components/logo2";
-import { Tile2_cids, Tile3_cids, Logo_cids, Tile4_cids, Tile5_cids, Logo2_cids } from "../_cids";
-import { Tile2_styles, Tile3_styles, Tile4_styles, Tile5_styles } from "../_styles";
-import { tile2Data as tile2DataContent, tile3Data as tile3DataContent, tile4Data as tile4DataContent, tile5Data as tile5DataContent } from "../content";
-import { InstagramSocialIcon, FacebookSocialIcon, YouTubeSocialIcon } from "../components/social-icons";
-const Logo_data: LogoData[] = [
-    { href: "https://www.instagram.com/akal.fr", icon: <InstagramSocialIcon className="w-5 h-5 text-white" /> },
-    { href: "https://www.facebook.com/", icon: <FacebookSocialIcon className="w-5 h-5 text-white" /> },
-    { href: "https://www.youtube.com/", icon: <YouTubeSocialIcon className="w-5 h-5 text-white" /> }
-];
-const Logo2_data: Logo2Data[] = [
-    { href: "https://www.instagram.com/akal.fr", icon: <InstagramSocialIcon className="w-5 h-5 text-white" /> },
-    { href: "https://www.facebook.com/", icon: <FacebookSocialIcon className="w-5 h-5 text-white" /> },
-    { href: "https://www.youtube.com/", icon: <YouTubeSocialIcon className="w-5 h-5 text-white" /> }
-];
 /** Logo Cloud section. */
-export default function LogoCloudSection({ tile2Data = tile2DataContent, tile3Data = tile3DataContent, logoData = Logo_data, tile4Data = tile4DataContent, tile5Data = tile5DataContent, logos = Logo2_data, bgClassName = "bg-[#344E2F]" }: { tile2Data?: any; tile3Data?: any; logoData?: any; tile4Data?: any; tile5Data?: any; logos?: any; bgClassName?: string } = {}) {
+export default function LogoCloudSection({ bgClassName = "bg-[#344E2F]" }: { bgClassName?: string } = {}) {
   return (
     <div className="w-full block relative shrink-0" data-cid="n243">
       <footer className={`hidden max-lg:flex max-lg:relative max-lg:pt-14 max-lg:pb-6 max-lg:px-5 max-lg:flex-col max-lg:justify-start max-lg:items-start max-lg:content-start max-lg:gap-10 max-lg:overflow-clip ${bgClassName}`} data-cid="n244">
@@ -61,36 +41,6 @@ export default function LogoCloudSection({ tile2Data = tile2DataContent, tile3Da
                   </button>
                 </div>
               </form>
-            </div>
-          </div>
-          <div className="hidden max-lg:w-full max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:items-start max-lg:content-start max-lg:shrink-0 max-lg:gap-6" data-cid="n263">
-            <div className="hidden max-lg:w-[102.3px] max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:shrink-0 max-lg:whitespace-pre max-lg:text-nowrap" data-cid="n264">
-              <h3 className="hidden max-lg:block max-lg:text-white max-lg:[font-family:Inter,_'Inter_Placeholder',_sans-serif] max-lg:text-2xl max-lg:font-semibold max-lg:leading-[1.8125rem] max-lg:tracking-[-0.24px] max-lg:[font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n265" dir="auto">
-                <T fr={"Produits"} ar={"المنتجات"} />
-              </h3>
-            </div>
-            <div className="hidden max-lg:w-full max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:items-start max-lg:content-start max-lg:shrink-0 max-lg:gap-2.5" data-cid="n266">
-              {tile2Data.map((d, i) => <Tile2 key={i} d={d} cids={Tile2_cids[i]} styles={Tile2_styles[i]} />)}
-            </div>
-          </div>
-          <div className="hidden max-lg:w-full max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:items-start max-lg:content-start max-lg:shrink-0 max-lg:gap-6" data-cid="n279">
-            <div className="hidden max-lg:w-[6.9125rem] max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:shrink-0 max-lg:whitespace-pre max-lg:text-nowrap" data-cid="n280">
-              <h3 className="hidden max-lg:block max-lg:text-white max-lg:[font-family:Inter,_'Inter_Placeholder',_sans-serif] max-lg:text-2xl max-lg:font-semibold max-lg:leading-[1.8125rem] max-lg:tracking-[-0.24px] max-lg:[font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n281" dir="auto">
-                <T fr={"Société"} ar={"الشركة"} />
-              </h3>
-            </div>
-            <div className="hidden max-lg:w-full max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:items-start max-lg:content-start max-lg:shrink-0 max-lg:gap-2.5" data-cid="n282">
-              {tile3Data.map((d, i) => <Tile3 key={i} d={d} cids={Tile3_cids[i]} styles={Tile3_styles[i]} />)}
-            </div>
-            <div className="hidden max-lg:w-full max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:items-start max-lg:content-start max-lg:shrink-0 max-lg:gap-3" data-cid="n292">
-              <div className="hidden max-lg:w-[42.5px] max-lg:flex max-lg:relative max-lg:flex-col max-lg:justify-start max-lg:shrink-0 max-lg:whitespace-pre max-lg:text-nowrap" data-cid="n293">
-                <p className="hidden max-lg:block max-lg:text-white max-lg:[font-family:Inter,_'Inter_Placeholder',_sans-serif] max-lg:text-sm max-lg:leading-[1.3125rem] max-lg:[font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11']" data-cid="n294" dir="auto">
-                  <T fr={"Suivre"} ar={"تابعنا"} />
-                </p>
-              </div>
-              <div className="hidden max-lg:flex max-lg:relative max-lg:justify-start max-lg:items-center max-lg:content-center max-lg:shrink-0 max-lg:gap-2" data-cid="n295">
-                {logoData.map((d, i) => <Logo key={i} d={d} cids={Logo_cids[i]} />)}
-              </div>
             </div>
           </div>
         </div>
@@ -141,36 +91,6 @@ export default function LogoCloudSection({ tile2Data = tile2DataContent, tile3Da
                     </button>
                   </div>
                 </form>
-              </div>
-            </div>
-            <div className="w-146 flex relative flex-col justify-start items-start content-start grow shrink-0 basis-0 gap-6 max-lg:hidden 2xl:w-108.5" data-cid="n328">
-              <div className="w-[119.3px] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap max-lg:hidden 2xl:w-[8.525rem]" data-cid="n329">
-                <h3 className="block text-white [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-[1.75rem] font-semibold leading-[2.125rem] tracking-[-0.28px] [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11'] max-lg:hidden 2xl:text-[2rem] 2xl:leading-[2.375rem] 2xl:tracking-[-0.32px]" data-cid="n330" data-component="heading" dir="auto">
-                  <T fr={"Produits"} ar={"المنتجات"} />
-                </h3>
-              </div>
-              <div className="w-full flex relative flex-col justify-start items-start content-start shrink-0 gap-2.5 max-lg:hidden" data-cid="n331">
-                {tile4Data.map((d, i) => <Tile4 key={i} d={d} cids={Tile4_cids[i]} styles={Tile4_styles[i]} />)}
-              </div>
-            </div>
-            <div className="w-146 flex relative flex-col justify-start items-start content-start grow shrink-0 basis-0 gap-6 max-lg:hidden 2xl:w-108.5" data-cid="n344">
-              <div className="w-[8.0625rem] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap max-lg:hidden 2xl:w-[147.5px]" data-cid="n345">
-                <h3 className="block text-white [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-[1.75rem] font-semibold leading-[2.125rem] tracking-[-0.28px] [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11'] max-lg:hidden 2xl:text-[2rem] 2xl:leading-[2.375rem] 2xl:tracking-[-0.32px]" data-cid="n346" data-component="heading" dir="auto">
-                  <T fr={"Société"} ar={"الشركة"} />
-                </h3>
-              </div>
-              <div className="w-full flex relative flex-col justify-start items-start content-start shrink-0 gap-2.5 max-lg:hidden" data-cid="n347">
-                {tile5Data.map((d, i) => <Tile5 key={i} d={d} cids={Tile5_cids[i]} styles={Tile5_styles[i]} />)}
-              </div>
-              <div className="w-full flex relative flex-col justify-start items-start content-start shrink-0 gap-3 max-lg:hidden" data-cid="n357">
-                <div className="w-[42.5px] flex relative flex-col justify-start shrink-0 whitespace-pre text-nowrap max-lg:hidden" data-cid="n358">
-                  <p className="block text-white [font-family:Inter,_'Inter_Placeholder',_sans-serif] text-sm leading-[1.3125rem] [font-feature-settings:'blwf',_'cv03',_'cv04',_'cv09',_'cv11'] max-lg:hidden" data-cid="n359" dir="auto">
-                    <T fr={"Suivre"} ar={"تابعنا"} />
-                  </p>
-                </div>
-                <div className="flex relative justify-start items-center content-center shrink-0 gap-2 max-lg:hidden" data-cid="n360">
-                  {logos.map((d, i) => <Logo2 key={i} d={d} cids={Logo2_cids[i]} />)}
-                </div>
               </div>
             </div>
           </div>

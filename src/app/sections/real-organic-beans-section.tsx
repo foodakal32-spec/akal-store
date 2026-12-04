@@ -5,7 +5,11 @@ export default function RealOrganicBeansSection() {
   return (
     <div className="w-full h-160 flex relative py-14 px-10 flex-col justify-start items-center content-center shrink-0 overflow-clip max-lg:h-140 max-lg:py-12 max-lg:px-5 2xl:h-205 2xl:py-18 2xl:px-15" data-cid="n224" id="organic-beans">
       <div className="h-full block absolute top-0 inset-x-0 min-w-0" data-cid="n225">
-        <img className="w-full h-160 block overflow-clip object-cover aspect-[auto_1448/1086] max-lg:h-140 2xl:h-205" data-cid="n226" data-component="image" alt="" height="1086" sizes="(min-width: 1470px) 100vw, (min-width: 810px) and (max-width: 1469.98px) 100vw, (max-width: 809.98px) 100vw" src="/assets/akal/story.svg" srcSet="/assets/akal/story.svg" width="1448" />
+        <picture className="block w-full">
+          {/* the wide picture for computers, the tall one for phones and tablets */}
+          <source media="(min-width: 1025px)" srcSet="/assets/akal/photos/date-bowl-wide.webp" />
+          <img className="w-full h-160 block overflow-clip object-cover object-[50%_72%] max-lg:h-140 lg:object-center 2xl:h-205" data-cid="n226" data-component="image" alt="" loading="lazy" src="/assets/akal/photos/date-sugar.jpeg" />
+        </picture>
       </div>
       <div className="w-[84.8rem] h-[63.6rem] block absolute top-[clamp(280px,_50%,_calc(100%_-_280px))] left-[clamp(187.5px,_50%,_calc(100%_-_187.5px))] z-1 min-w-0 shrink-0 aspect-[1.3333/1] transform-[matrix(1,0,0,1,-678.398,-508.805)] max-md:w-[787.5px] max-md:h-[36.9125rem] max-md:transform-[matrix(1,0,0,1,-393.75,-295.312)] md:max-lg:w-[100.8rem] md:max-lg:h-[75.6rem] md:max-lg:transform-[matrix(1,0,0,1,-806.398,-604.812)] 2xl:w-480 2xl:h-[90rem] 2xl:transform-[matrix(1,0,0,1,-960,-720.016)]" data-cid="n227">
         

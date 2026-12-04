@@ -11,13 +11,7 @@ const CATEGORIES = [
   { fr: "Meilleures ventes", ar: "الأكثر مبيعاً", image: "henna", href: "#products" },
 ];
 
-const STATS = [
-  { value: "100%", valueAr: "100%", fr: "Naturel et sans additifs artificiels", ar: "طبيعي وبدون إضافات صناعية" },
-  { value: "0", valueAr: "0", fr: "Conservateur ajouté", ar: "مواد حافظة مضافة" },
-  { value: "0 DH", valueAr: "0 درهم", fr: "À payer avant de recevoir votre commande", ar: "تدفعها قبل استلام طلبك" },
-];
-
-/** "Shop by category": headline, four category cards and three figures. */
+/** "Shop by category": headline, four category cards. */
 export default function KitchenSection() {
   return (
     <section className={`w-full ${font}`}>
@@ -59,21 +53,8 @@ export default function KitchenSection() {
         </div>
       </div>
 
-      {/* two plain hairlines, same as under the hero: one below the cards, one above best sellers */}
-      <div className="w-full border-y border-[rgba(43,43,43,0.14)]">
-        <ul className="mx-auto grid w-full max-w-337.5 grid-cols-3 gap-8 px-10 py-14 text-center max-md:grid-cols-1 max-md:gap-7 max-lg:px-5 max-lg:py-10">
-          {STATS.map((s) => (
-            <li key={s.fr} className="flex flex-col items-center gap-2">
-              <span className="text-[3rem] font-bold leading-none tracking-[-1.5px] text-[#344E2F] max-lg:text-[2.25rem]">
-                <T fr={s.value} ar={s.valueAr} />
-              </span>
-              <span className="text-base font-semibold text-[#344E2F] md:text-lg">
-                <T fr={s.fr} ar={s.ar} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* one plain hairline, same as under the hero, above best sellers */}
+      <div className="w-full border-t border-[rgba(43,43,43,0.14)]" />
     </section>
   );
 }

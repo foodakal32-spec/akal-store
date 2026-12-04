@@ -4,10 +4,11 @@
 // A new option goes in its tab; a new group of options gets its own entry in TABS.
 
 import { useEffect, useState } from "react";
-import { Languages, Megaphone, MessageCircle, UserCog, Users } from "lucide-react";
+import { Languages, LayoutList, Megaphone, MessageCircle, UserCog, Users } from "lucide-react";
 import { supabaseConfigured } from "../../lib/supabase";
 import { SCHEMA_SQL } from "../../lib/schema-sql";
 import type { StoreSettings } from "../../lib/store-settings";
+import { HOME_SECTIONS, isSectionShown } from "../../lib/home-sections";
 import { card, GREEN, Toggle } from "./admin-ui";
 import { roleLabel, type Identity, type SettingsStore } from "./admin-data";
 import AdminUsers from "./admin-users";
@@ -17,6 +18,7 @@ import { getAdminLang, setAdminLang, tr } from "./admin-lang";
 const TABS = [
   { id: "language", icon: Languages, get label() { return tr("اللغة", "Langue"); } },
   { id: "announcements", icon: Megaphone, get label() { return tr("شريط الإعلانات", "Bandeau"); } },
+  { id: "sections", icon: LayoutList, get label() { return tr("أقسام الصفحة", "Sections"); } },
   { id: "contact", icon: MessageCircle, get label() { return tr("التواصل", "Contact"); } },
   { id: "users", icon: Users, get label() { return tr("المستخدمون", "Utilisateurs"); } },
   { id: "system", icon: UserCog, get label() { return tr("الحساب والربط", "Compte et connexion"); } },
@@ -31,6 +33,8 @@ const LANGUAGES = [
 const outdatedText = () => tr("هذا الخيار يحتاج تحديث قاعدة البيانات: افتح «الحساب والربط»، انسخ ملف SQL وشغّله في Supabase، ثم حدّث الصفحة.", "Cette option nécessite une mise à jour de la base : ouvrez « Compte et connexion », copiez le fichier SQL, exécutez-le dans Supabase puis rechargez la page.");
 
 const listText = () => tr("حفظ الرسائل يحتاج تحديثاً صغيراً لقاعدة البيانات: شغّل أمر SQL الخاص برسائل الشريط في Supabase ثم حدّث الصفحة.", "Pour enregistrer les messages, exécutez dans Supabase le SQL des messages du bandeau, puis rechargez la page.");
+
+const sectionsText = () => tr("إخفاء الأقسام يحتاج تحديثاً صغيراً لقاعدة البيانات: شغّل أمر SQL الخاص بالأقسام في Supabase ثم حدّث الصفحة.", "Pour masquer des sections, exécutez dans Supabase le SQL des sections, puis rechargez la page.");
 
 type Props = {
   settings: SettingsStore;
@@ -81,6 +85,7 @@ export default function SettingsView({ settings, demo, admin }: Props) {
     const newer = (["defaultLang", "announcementFr", "announcementAr", "whatsappFloat"] as const).some((k) => k in patch);
     if (newer && settings.outdated) return setMessage({ text: outdatedText(), ok: false });
     if ("announcements" in patch && settings.noList) return setMessage({ text: listText(), ok: false });
+    if ("hiddenSections" in patch && settings.noSections) return setMessage({ text: sectionsText(), ok: false });
     setSaving(true);
     setMessage(null);
     const error = await settings.save({ ...s, ...patch });
@@ -146,6 +151,22 @@ export default function SettingsView({ settings, demo, admin }: Props) {
           {settings.noList && <p className="mt-4 rounded-lg bg-[#FFF1D6] px-4 py-3 text-sm font-semibold leading-6 text-[#6b4600]">{listText()}</p>}
           {/* the older single message is folded into the saved list */}
           <AnnouncementEditor settings={s} locked={locked} onSave={(list) => void change({ announcements: list, announcementFr: "", announcementAr: "" })} />
+        </section>
+      )}
+
+      {tab === "sections" && (
+        <section className={card}>
+          <Title hint={tr("أظهر أو أخفِ أقسام الصفحة الرئيسية للمتجر. القسم المخفي لا يظهر للزوار، ويمكنك إرجاعه في أي وقت.", "Affichez ou masquez les sections de la page d’accueil. Une section masquée disparaît pour les visiteurs, et revient quand vous voulez.")}>{tr("أقسام الصفحة الرئيسية", "Sections de la page d’accueil")}</Title>
+          {settings.noSections && <p className="mt-4 rounded-lg bg-[#FFF1D6] px-4 py-3 text-sm font-semibold leading-6 text-[#6b4600]">{sectionsText()}</p>}
+          {HOME_SECTIONS.map((sec) => {
+            const shown = isSectionShown(s.hiddenSections, sec.id);
+            return (
+              <Row key={sec.id} title={tr(sec.ar, sec.fr)} hint={tr(sec.hintAr, sec.hintFr)}>
+                <Toggle label={tr(sec.ar, sec.fr)} on={shown} onChange={() => !locked && void change({ hiddenSections: shown ? [...s.hiddenSections, sec.id] : s.hiddenSections.filter((x) => x !== sec.id) })} />
+              </Row>
+            );
+          })}
+          <p className="mt-4 text-sm leading-6 text-[#6b726c]">{tr("الواجهة العلوية (مع القائمة) والتذييل يظهران دائماً. لإضافة قسم جديد، يُضاف عبر الكود فيظهر هنا تلقائياً.", "La bannière du haut (avec le menu) et le pied de page restent toujours. Une nouvelle section ajoutée par le code apparaît ici automatiquement.")}</p>
         </section>
       )}
 
